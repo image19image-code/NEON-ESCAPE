@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+<meta name="theme-color" content="#090d1c" />
+<meta name="description" content="NEON ESCAPE is a fast neon survival arcade game. Dodge the hunters, collect crystals, dash through danger, and beat your high score." />
+<meta name="application-name" content="NEON ESCAPE" />
+<meta name="color-scheme" content="dark" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="NEON ESCAPE — Neon Survival Arcade" />
+<meta property="og:description" content="Dodge the hunters. Collect crystals. Survive as long as you can." />
+<meta property="og:locale" content="ar_DZ" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta property="og:image" content="https://image19image-code.github.io/neon-escape/social-preview.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:image" content="https://image19image-code.github.io/neon-escape/social-preview.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="NEON ESCAPE — Neon Survival Arcade" />
+<meta name="twitter:description" content="Dodge the hunters. Collect crystals. Survive as long as you can." />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<title>NEON ESCAPE — Neon Survival Arcade</title>
+<style>
+  :root{--bg:#090d1c;--panel:#111a31;--cyan:#53e7ff;--pink:#ff5a9e;--gold:#ffd166;--text:#eef4ff;--muted:#9ba9c8}
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% 0%,#17244b 0%,#090d1c 60%);color:var(--text);font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;overflow-x:hidden}
+  body{display:grid;place-items:center;padding:16px}
+  .shell{width:min(100%,860px)}
+  header{flex-wrap:wrap;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 12px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#53e7ff,#8d74ff);display:grid;place-items:center;color:#091021;font-size:23px;font-weight:900;box-shadow:0 0 24px #53e7ff44}
+  h1{font-size:clamp(20px,4vw,27px);margin:0;letter-spacing:.2px}
+  .sub{font-size:12px;color:var(--muted);margin-top:2px}
+  .header-actions{display:flex;align-items:center;gap:8px}
+  .sound,.language{border:1px solid #293958;background:#101a31;color:var(--text);border-radius:12px;padding:9px 12px;font-weight:700;cursor:pointer}
+  .language{border-color:#35617a;color:var(--cyan)}
+  .sound:focus-visible,.language:focus-visible,.primary:focus-visible,.ctl:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+  .stat{background:#101a31cc;border:1px solid #243554;border-radius:14px;padding:9px 12px;min-width:0}
+  .stat small{display:block;color:var(--muted);font-size:11px;margin-bottom:3px}
+  .stat strong{font-size:19px;font-variant-numeric:tabular-nums}
+  .hearts{color:#ff6b9d;letter-spacing:2px;white-space:nowrap}
+  .game-wrap{position:relative;border:1px solid #304266;border-radius:20px;overflow:hidden;background:#080d1d;box-shadow:0 18px 60px #0008,0 0 35px #4e8aff18}
+  canvas{display:block;width:100%;height:auto;aspect-ratio:16/10;touch-action:none}
+  .overlay{position:absolute;inset:0;display:grid;place-items:center;padding:18px;background:#060a16bf;backdrop-filter:blur(7px);text-align:center}
+  .overlay.hidden{display:none}
+  .modal{width:min(100%,430px);padding:26px 22px;border:1px solid #385078;border-radius:22px;background:linear-gradient(145deg,#152342f2,#0d1428f2);box-shadow:0 18px 50px #0009}
+  .eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px;margin-bottom:8px}
+  .modal h2{font-size:clamp(24px,6vw,34px);margin:0 0 9px}
+  .modal p{color:#b6c3df;line-height:1.75;margin:0 0 18px;font-size:14px}
+  .rules{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+  .chip{border:1px solid #354b70;background:#101c35;border-radius:999px;padding:6px 10px;font-size:12px;color:#d6e4ff}
+  .primary{border:0;border-radius:13px;padding:12px 24px;background:linear-gradient(90deg,#53e7ff,#9a80ff);color:#07101e;font-size:15px;font-weight:900;cursor:pointer;box-shadow:0 7px 22px #53e7ff33}
+  .primary:active{transform:translateY(1px)}
+  .hint{font-size:12px;color:#93a4c6;margin-top:13px}
+  .bottom{display:flex;justify-content:space-between;gap:12px;color:#8392b2;font-size:12px;padding:10px 4px 0;flex-wrap:wrap}
+  .mobile-controls{display:none;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;direction:ltr;user-select:none}
+  .pad{display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,42px);gap:5px}
+  .ctl{border:1px solid #34496d;background:#14213d;color:#e9f4ff;border-radius:12px;font-size:18px;font-weight:900;touch-action:none}
+  .ctl:active,.ctl.on{background:#28517b;border-color:var(--cyan)}
+  .ctl.blank{visibility:hidden}
+  .dash{width:100px;height:88px;border-radius:18px;background:#342347;border-color:#a65dba;color:#ffd9ff;font-size:14px}
+  @media(max-width:650px){body{padding:10px}.stats{gap:5px}.stat{padding:7px 8px}.stat strong{font-size:16px}.stat small{font-size:10px}.mobile-controls{display:flex}.bottom{font-size:11px}.sound{padding:8px 10px}}
+  @media(max-width:390px){.stat strong{font-size:14px}.stat{padding:6px}.pad{grid-template-columns:repeat(3,41px);grid-template-rows:repeat(2,38px)}.dash{width:82px;height:80px}}
+  @media(max-width:650px){.overlay{position:fixed;z-index:9;overflow:auto}}
+  .menu{margin-top:12px}
+  dialog{width:min(92vw,430px);max-height:90dvh;overflow:auto;border:1px solid #385078;border-radius:22px;background:#111a31;color:var(--text);padding:22px;text-align:start;line-height:1.8}
+  dialog::backdrop{background:#060a16dd}
+  dialog label{display:flex;justify-content:space-between;gap:12px;margin:14px 0}
+  dialog .primary{display:block;margin:18px auto 0}
+  @media(pointer:coarse){.mobile-controls{display:flex}}
+  @media(max-width:650px) and (orientation:portrait){.sub,.bottom{display:none}header{margin-bottom:6px}.stats{margin-bottom:6px}.mobile-controls{margin-top:8px}body{padding:8px}
+    .game-wrap{width:min(100%,calc((100dvh - 250px) * var(--ar,.71)));min-width:220px;margin:auto}}
+  @media(pointer:coarse) and (orientation:landscape) and (max-height:500px){.sub,.bottom{display:none}body{padding:6px}header,.stats{margin-bottom:5px}.stat{padding:2px 8px}.stat small{margin:0}.game-wrap{width:min(calc(100% - 320px),calc((100dvh - 150px) * 1.6));margin:auto}.mobile-controls{position:fixed;left:8px;right:8px;bottom:8px;margin:0;pointer-events:none}.mobile-controls>*{pointer-events:auto}}
+  @media(min-width:651px) and (pointer:fine){.game-wrap{width:min(100%,max(420px,calc((100vh - 210px) * 1.6)));margin:auto}}
+  @media(max-height:500px){.overlay{position:fixed;z-index:9;overflow:auto;place-items:safe center}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <div class="brand"><div class="logo">✦</div><div><h1 id="brandTitle">NEON ESCAPE</h1><div class="sub" id="brandSub">تحدّي البقاء — لا تدعهم يمسكون بك</div></div></div>
+    <div class="header-actions">
+      <button class="sound" id="pauseBtn" type="button" aria-label="Pause">⏸</button><button class="sound" id="musicBtn" type="button" aria-label="Music">🎵</button>
+      <button class="language" id="languageBtn" type="button" aria-label="Switch language to English">English</button>
+      <button class="sound" id="soundBtn" type="button" aria-label="تشغيل أو كتم الصوت">🔊 الصوت</button>
+    </div>
+  </header>
+  <section class="stats" aria-label="إحصائيات اللعبة">
+    <div class="stat"><small id="scoreLabel">النقاط</small><strong id="score">0</strong></div>
+    <div class="stat"><small id="bestLabel">أفضل نتيجة</small><strong id="best">0</strong></div>
+    <div class="stat"><small id="levelLabel">المرحلة</small><strong id="level">1</strong></div>
+    <div class="stat"><small id="livesLabel">القلوب</small><strong class="hearts" id="lives">♥ ♥ ♥</strong></div>
+  </section>
+  <div class="game-wrap">
+    <canvas id="game" width="960" height="600" tabindex="0" role="application" aria-label="ساحة اللعب"></canvas>
+    <div class="overlay" id="overlay">
+      <div class="modal">
+        <div class="eyebrow" id="eyebrow">مستعد للتحدي؟</div>
+        <h2 id="modalTitle">ابقَ على قيد الحياة</h2>
+        <p id="modalText">حرّك اللاعب الأزرق، اجمع البلورات، واهرب من الكائنات الحمراء التي تطاردك. كلما صمدت أكثر، أصبحت اللعبة أسرع وأصعب!</p>
+        <div class="rules"><span class="chip" id="ruleMove">⌨️ الأسهم أو WASD</span><span class="chip" id="ruleGem">💎 اجمع البلورات</span><span class="chip" id="ruleDash">⚡ اندفاع سريع: Space</span></div>
+        <button class="primary" id="startBtn">ابدأ اللعب</button>
+        <div class="menu"><button class="sound" id="helpBtn" type="button"></button> <button class="sound" id="setBtn" type="button"></button> <button class="sound" id="againBtn" type="button" hidden></button> <button class="sound" id="homeBtn" type="button" hidden></button></div><div class="hint" id="statsLine"></div><div class="hint" id="controlHint">يمكنك أيضًا استعمال أزرار التحكم أسفل اللعبة على الهاتف.</div>
+      </div>
+    </div>
+  </div>
+  <div class="mobile-controls" id="mobileControls" aria-label="أزرار التحكم للموبايل">
+    <div class="pad">
+      <button class="ctl blank" tabindex="-1"></button><button class="ctl" data-dir="up">▲</button><button class="ctl blank" tabindex="-1"></button>
+      <button class="ctl" data-dir="left">◀</button><button class="ctl" data-dir="down">▼</button><button class="ctl" data-dir="right">▶</button>
+    </div>
+    <button class="ctl dash" id="dashBtn" type="button">⚡ اندفاع</button>
+  </div>
+  <div class="bottom"><span id="goalText">الهدف: اجمع أكبر عدد من البلورات وابقَ حيًا.</span><span id="offlineText">اللعبة تعمل دون إنترنت.</span></div>
+</div>
+<dialog id="dlg"><div id="dlgBody"></div><button class="primary" id="dlgClose" type="button"></button></dialog>
+<script>
+(() => {
+  const canvas = document.getElementById('game');
+  const ctx = canvas.getContext('2d');
+  let W=960, H=600, dpr=1, raf=0;
+  const $ = id => document.getElementById(id);
+  const ui = {score:$('score'),best:$('best'),level:$('level'),lives:$('lives'),overlay:$('overlay'),title:$('modalTitle'),text:$('modalText'),eyebrow:$('eyebrow'),start:$('startBtn'),sound:$('soundBtn'),language:$('languageBtn')};
+  const safeStorage = { get(key, fallback=''){ try { const v=localStorage.getItem(key); return v===null?fallback:v; } catch (_) { return fallback; } }, set(key,value){ try { localStorage.setItem(key,String(value)); return true; } catch (_) { return false; } } };
+  let language = safeStorage.get('neonEscapeLanguage','ar') === 'en' ? 'en' : 'ar';
+  let best = Number(safeStorage.get('neonEscapeBest', '0'));
+  if(!Number.isFinite(best)||best<0)best=0;
+  ui.best.textContent = best;
+  let running=false, last=0, elapsed=0, score=0, level=1, lives=3, enemies=[], gems=[], particles=[], keys={}, touchDirs=new Set(), overlayKind='start';
+  let paused=false, shield=0, orb=null, orbClock=0, run={gems:0}, stick=null, musicOn=safeStorage.get('neonEscapeMusic','1')==='1', soundOn=true, audioCtx=null, spawnClock=0, gemClock=0, shake=0, invuln=0, dashTime=0, dashCooldown=0;
+  const player={x:W/2,y:H/2,r:15,vx:0,vy:0,speed:265};
+  let stats={runs:0,gems:0,time:0};
+  try{const v=JSON.parse(safeStorage.get('neonEscapeStats','{}'));for(const k in stats)if(Number.isFinite(v[k])&&v[k]>=0)stats[k]=v[k]}catch(_){}
+  const goals=[['🏃',()=>stats.time>=60],['💎',()=>stats.gems>=50],['🔥',()=>best>=1000],['🎖️',()=>stats.runs>=10]];
+  function showStats(){const en=language==='en';$('statsLine').textContent=(en?`Runs ${stats.runs} · Longest ${Math.floor(stats.time)}s · Crystals ${stats.gems}`:`الجولات ${stats.runs} · أطول صمود ${Math.floor(stats.time)} ث · البلورات ${stats.gems}`)+' | '+goals.map(g=>g[1]()?g[0]:'🔒').join(' ');$('statsLine').title=en?'Survive 60s · 50 crystals · 1000 points · 10 runs':'اصمد 60 ثانية · 50 بلورة · 1000 نقطة · 10 جولات'}
+  function pause(v){if(!running||paused===v)return;paused=v;keys={};touchDirs.clear();stick=null;if(v)showOverlay('pause');else{overlayKind='none';ui.overlay.classList.add('hidden');last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);canvas.focus({preventScroll:true})}}
+  // Original generative bass line
+  let note=0;setInterval(()=>{if(!running||paused||!musicOn||!soundOn)return;beep([110,110,165,131,98,98,147,123][note++%8],.22,'triangle',.022,musicVol)},260);
+  const rand=(a,b)=>a+Math.random()*(b-a);
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const vol=k=>{const v=Number(safeStorage.get(k,'1'));return v>=0&&v<=1?v:1};
+  let sfxVol=vol('neonEscapeSfx'), musicVol=vol('neonEscapeMusicVol');
+  function beep(freq=440,duration=.07,type='sine',volume=.035,mix=sfxVol){
+    volume*=mix;if(!soundOn||volume<=0)return;
+    try{audioCtx ||= new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(volume,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration)}catch(e){}
+  }
+  const copy = {
+    ar: {
+      brandSub:'تحدّي البقاء — لا تدعهم يمسكون بك', score:'النقاط', best:'أفضل نتيجة', level:'المرحلة', lives:'القلوب',
+      readyEyebrow:'مستعد للتحدي؟', readyTitle:'ابقَ على قيد الحياة',
+      readyText:'حرّك اللاعب الأزرق، اجمع البلورات، واهرب من الكائنات الحمراء التي تطاردك. كلما صمدت أكثر، أصبحت اللعبة أسرع وأصعب!',
+      overEyebrow:'انتهت الجولة', overTitle:'لقد أمسكوا بك!', overText:(s,l)=>`نتيجتك ${s} نقطة — وصلت إلى المرحلة ${l}. هل تستطيع تحطيم رقمك القياسي؟`,
+      start:'ابدأ اللعب', restart:'العب مرة أخرى', move:'⌨️ الأسهم أو WASD', gem:'💎 اجمع البلورات', dashRule:'⚡ اندفاع سريع: Space',
+      hint:'يمكنك أيضًا استعمال أزرار التحكم أسفل اللعبة على الهاتف.', goal:'الهدف: اجمع أكبر عدد من البلورات وابقَ حيًا.', offline:'اللعبة تعمل دون إنترنت.',
+      soundOn:'🔊 الصوت', soundOff:'🔇 مكتوم', switchLang:'English', dashButton:'⚡ اندفاع', dashReady:'اندفاع جاهز', dashLabel:'اندفاع', mobileLabel:'أزرار التحكم للموبايل',
+      langAria:'تغيير اللغة إلى الإنجليزية', soundAriaOn:'كتم الصوت', soundAriaOff:'تشغيل الصوت', up:'أعلى', down:'أسفل', left:'يسار', right:'يمين', canvasLabel:'ساحة اللعب'
+    },
+    en: {
+      brandSub:'SURVIVE THE HUNT — DON’T GET CAUGHT', score:'SCORE', best:'BEST', level:'LEVEL', lives:'LIVES',
+      readyEyebrow:'READY FOR THE CHALLENGE?', readyTitle:'SURVIVE THE HUNT',
+      readyText:'Move the cyan player, collect crystals, and outrun the creatures chasing you. The longer you survive, the faster and tougher it gets!',
+      overEyebrow:'RUN OVER', overTitle:'YOU GOT CAUGHT!', overText:(s,l)=>`You scored ${s} points and reached Level ${l}. Can you beat your record?`,
+      start:'START GAME', restart:'PLAY AGAIN', move:'⌨️ Arrows or WASD', gem:'💎 Collect crystals', dashRule:'⚡ Dash: Space',
+      hint:'You can also use the controls below the game on mobile.', goal:'GOAL: Collect crystals and survive for as long as possible.', offline:'Works offline — no account needed.',
+      soundOn:'🔊 SOUND', soundOff:'🔇 MUTED', switchLang:'العربية', dashButton:'⚡ DASH', dashReady:'DASH READY', dashLabel:'DASH', mobileLabel:'Mobile game controls',
+      langAria:'Switch language to Arabic', soundAriaOn:'Mute sound', soundAriaOff:'Turn sound on', up:'Up', down:'Down', left:'Left', right:'Right', canvasLabel:'Game arena'
+    }
+  };
+  function fit(){const tall=matchMedia('(max-width:650px) and (orientation:portrait)').matches;W=tall?640:960;H=tall?900:600;dpr=Math.min(2,window.devicePixelRatio||1);canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);canvas.style.aspectRatio=W+'/'+H;document.body.style.setProperty('--ar',W/H)}
+  const dlg=$('dlg');let screen='';
+  function openScreen(kind){screen=kind;const en=language==='en',t=(a,e)=>en?e:a;let h;
+    if(kind==='help')h=`<h2>${t('طريقة اللعب','How to play')}</h2><ul>`+[t('تحرّك بالأسهم أو WASD، أو اسحب بإصبعك على الساحة.','Move with arrows or WASD, or drag on the arena.'),t('المسافة أو زر الاندفاع: اندفاع مع حماية قصيرة.','Space or the Dash button: a burst with brief protection.'),t('البلورة الذهبية: 100 نقطة.','Gold crystal: 100 points.'),t('الكرة البيضاء: درع 8 ثوانٍ يصد ضربة واحدة.','White orb: an 8-second shield that blocks one hit.'),t('وردي صغير سريع، أحمر كبير بطيء، برتقالي يعترض طريقك.','Small pink is fast, big red is slow, orange cuts you off.'),t('الخط المتقطع ينذر بهجوم مندفع، فابتعد عنه.','A dashed line warns of a charge. Get out of its path.'),t('P أو Esc للإيقاف المؤقت.','P or Esc pauses.')].map(x=>`<li>${x}</li>`).join('')+'</ul>';
+    else h=`<h2>${t('الإعدادات','Settings')}</h2><label>${t('الموسيقى','Music')}<input type="range" id="mv" min="0" max="1" step=".1" value="${musicOn?musicVol:0}"></label><label>${t('المؤثرات','Effects')}<input type="range" id="sv" min="0" max="1" step=".1" value="${sfxVol}"></label><button class="sound" id="mute">${soundOn?tr('soundOn'):tr('soundOff')}</button> <button class="language" id="lang2">${tr('switchLang')}</button>`;
+    $('dlgBody').innerHTML=h;$('dlgClose').textContent=t('رجوع','Back');if(!dlg.open)dlg.showModal();
+    if(kind==='settings'){$('mv').oninput=e=>{musicVol=+e.target.value;musicOn=musicVol>0;safeStorage.set('neonEscapeMusicVol',musicVol);safeStorage.set('neonEscapeMusic',musicOn?'1':'0');$('musicBtn').style.opacity=musicOn?1:.4};$('sv').oninput=e=>{sfxVol=+e.target.value;safeStorage.set('neonEscapeSfx',sfxVol)};$('sv').onchange=()=>beep(600,.08);$('mute').onclick=()=>{ui.sound.click();openScreen('settings')};$('lang2').onclick=()=>{ui.language.click();openScreen('settings')}}}
+  const confirmThen=(id,fn)=>$(id).onclick=()=>{const b=$(id);if(!b.dataset.sure){showOverlay('pause');b.dataset.sure='1';b.textContent=language==='en'?'Tap again: run is lost':'اضغط ثانية: ستفقد الجولة';return}fn()};
+  confirmThen('againBtn',start);
+  confirmThen('homeBtn',()=>{cancelAnimationFrame(raf);running=false;keys={};touchDirs.clear();reset();draw();showOverlay('start')});
+  $('helpBtn').onclick=()=>openScreen('help');$('setBtn').onclick=()=>openScreen('settings');$('dlgClose').onclick=()=>dlg.close();
+  const tr = key => copy[language][key];
+  function applyLanguage(){
+    const en=language==='en', c=copy[language];
+    document.documentElement.lang=language; document.documentElement.dir=en?'ltr':'rtl';
+    $('game').setAttribute('aria-label',c.canvasLabel);
+    $('brandTitle').textContent='NEON ESCAPE'; $('brandSub').textContent=c.brandSub;
+    $('scoreLabel').textContent=c.score; $('bestLabel').textContent=c.best; $('levelLabel').textContent=c.level; $('livesLabel').textContent=c.lives;
+    $('ruleMove').textContent=c.move; $('ruleGem').textContent=c.gem; $('ruleDash').textContent=c.dashRule;
+    $('controlHint').textContent=c.hint; $('goalText').textContent=c.goal; $('offlineText').textContent=c.offline;
+    $('dashBtn').textContent=c.dashButton; $('mobileControls').setAttribute('aria-label',c.mobileLabel);
+    document.querySelectorAll('[data-dir]').forEach(btn=>btn.setAttribute('aria-label',c[btn.dataset.dir]));
+    ui.language.textContent=c.switchLang; ui.language.setAttribute('aria-label',c.langAria);
+    ui.sound.textContent=soundOn?c.soundOn:c.soundOff; ui.sound.setAttribute('aria-label',soundOn?c.soundAriaOn:c.soundAriaOff);
+    if(overlayKind!=='none') showOverlay(overlayKind);
+  }
+  function updateUI(){ui.score.textContent=Math.floor(score);ui.level.textContent=level;ui.lives.textContent='♥ '.repeat(lives).trim()||'—';ui.best.textContent=best}
+  function showOverlay(kind){
+    overlayKind=kind; ui.overlay.classList.remove('hidden'); const c=copy[language];
+    if(kind==='start') {ui.eyebrow.textContent=c.readyEyebrow;ui.title.textContent=c.readyTitle;ui.text.textContent=c.readyText;ui.start.textContent=c.start;}
+    else if(kind==='pause'){const en=language==='en';ui.eyebrow.textContent='NEON ESCAPE';ui.title.textContent=en?'Paused':'إيقاف مؤقت';ui.text.textContent=en?'Press P or Esc to resume.':'اضغط P أو Esc للمتابعة.';ui.start.textContent=en?'Resume':'متابعة';}
+    else {ui.eyebrow.textContent=c.overEyebrow;ui.title.textContent=c.overTitle;ui.text.textContent=c.overText(Math.floor(score),level);ui.start.textContent=c.restart;}
+    showStats();const en=language==='en';for(const [id,ar,e] of [['againBtn','إعادة الجولة','Restart run'],['homeBtn','القائمة الرئيسية','Main menu']]){const b=$(id);b.hidden=kind!=='pause';b.textContent=en?e:ar;delete b.dataset.sure}$('helpBtn').textContent=language==='en'?'How to play':'التعليمات';$('setBtn').textContent=language==='en'?'Settings':'الإعدادات';
+  }
+  function reset(){paused=false;shield=0;orb=null;orbClock=0;run={gems:0};score=0;elapsed=0;level=1;lives=3;enemies=[];gems=[];particles=[];spawnClock=0;gemClock=0;shake=0;invuln=1.5;dashTime=0;dashCooldown=0;player.x=W/2;player.y=H/2;player.vx=player.vy=0;for(let i=0;i<4;i++)spawnEnemy(true);spawnGem();updateUI()}
+  function edgePoint(){let p,i=0;do{p=rawEdge()}while(Math.hypot(p.x-player.x,p.y-player.y)<200&&++i<30);return p}
+  function rawEdge(){const s=Math.floor(rand(0,4));if(s===0)return{x:rand(0,W),y:-25};if(s===1)return{x:W+25,y:rand(0,H)};if(s===2)return{x:rand(0,W),y:H+25};return{x:-25,y:rand(0,H)}}
+  function spawnEnemy(initial=false){const p=edgePoint();const a={x:p.x,y:p.y,r:rand(13,19),speed:rand(78,105)+level*7,phase:rand(0,6.28),color:Math.random()<.25?'#ffb454':'#ff527f'};if(initial)a.speed*=.72;const roll=Math.random();
+    if(!initial&&level>=2&&roll<.2){a.type='fast';a.r=9;a.speed*=1.4;a.color='#ff78d0'}
+    else if(!initial&&level>=3&&roll<.35){a.type='tank';a.r=27;a.speed*=.6;a.color='#e8384f'}
+    else if(!initial&&level>=4&&roll<.5){a.type='cut';a.color='#ff8a3d'}
+    else if(!initial&&level>=5&&roll<.62){a.type='charge';a.t=0;a.color='#ff3fdc'}
+    if(enemies.length<34)enemies.push(a);
+    else if(a.type&&enemies.filter(e=>e.type===a.type).length<2){let j=-1,far=-1;enemies.forEach((e,i)=>{const d=Math.hypot(e.x-player.x,e.y-player.y);if(!e.type&&d>far){j=i;far=d}});if(j>=0){const o=enemies[j];burst(o.x,o.y,o.color,8);enemies[j]=a}}}
+  function spawnGem(){let g;for(let i=0;i<20;i++){g={x:rand(35,W-35),y:rand(35,H-35),r:10,spin:rand(0,6.28)};if(Math.hypot(g.x-player.x,g.y-player.y)>130)break}gems.push(g)}
+  function burst(x,y,color,count=12){for(let i=0;i<count;i++){const a=rand(0,Math.PI*2),s=rand(45,220);particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rand(.25,.7),max:.7,color,r:rand(2,5)})}}
+  function moveVector(){let x=0,y=0;if(keys.ArrowLeft||keys.a||touchDirs.has('left'))x--;if(keys.ArrowRight||keys.d||touchDirs.has('right'))x++;if(keys.ArrowUp||keys.w||touchDirs.has('up'))y--;if(keys.ArrowDown||keys.s||touchDirs.has('down'))y++;const l=Math.hypot(x,y)||1;return{x:x/l,y:y/l}}
+  function dash(){if(!running||dashCooldown>0)return;const d=moveVector();let dx=d.x,dy=d.y;if(!dx&&!dy){dx=player.vx/(Math.hypot(player.vx,player.vy)||1);dy=player.vy/(Math.hypot(player.vx,player.vy)||1);if(!dx&&!dy)dy=-1}player.vx=dx*900;player.vy=dy*900;dashTime=.16;dashCooldown=2.1;invuln=Math.max(invuln,.36);burst(player.x,player.y,'#53e7ff',16);beep(620,.12,'sawtooth',.04)}
+  function update(dt){
+    elapsed+=dt;score+=dt*(1+level*.12);const nextLevel=1+Math.floor(elapsed/18);if(nextLevel!==level){level=nextLevel;beep(700,.16,'triangle',.04);for(let i=0;i<Math.min(2,level);i++)spawnEnemy()}
+    spawnClock+=dt;const spawnEvery=Math.max(.55,2.4-level*.13);if(spawnClock>spawnEvery){spawnClock=0;spawnEnemy()}
+    gemClock+=dt;if(gemClock>7.5){gemClock=0;if(gems.length<2)spawnGem()}
+    const d=moveVector();if(dashTime<=0){const targetX=d.x*player.speed,targetY=d.y*player.speed;player.vx+=(targetX-player.vx)*Math.min(1,dt*12);player.vy+=(targetY-player.vy)*Math.min(1,dt*12)}else dashTime-=dt;
+    player.x=clamp(player.x+player.vx*dt,player.r,W-player.r);player.y=clamp(player.y+player.vy*dt,player.r,H-player.r);
+    dashCooldown=Math.max(0,dashCooldown-dt);invuln=Math.max(0,invuln-dt);
+    for(const e of enemies){let tx=player.x,ty=player.y,sp=e.speed;if(e.type==='cut'){tx+=player.vx*.6;ty+=player.vy*.6}
+      let dx=tx-e.x,dy=ty-e.y,dist=Math.hypot(dx,dy)||1,ux=dx/dist,uy=dy/dist;const wobble=Math.sin(elapsed*2+e.phase)*.16;
+      if(e.type==='charge'){e.t=(e.t+dt)%3.6;if(e.t>2.4&&e.t<3.1){e.ax=ux;e.ay=uy;continue}if(e.t>=3.1){ux=e.ax??ux;uy=e.ay??uy;sp*=3.4}}
+      e.x+=(ux-uy*wobble)*sp*dt;e.y+=(uy+ux*wobble)*sp*dt}
+    orbClock+=dt;if(!orb&&orbClock>22){orbClock=0;orb={x:rand(40,W-40),y:rand(40,H-40),life:8}}
+    if(orb){orb.life-=dt;if(Math.hypot(orb.x-player.x,orb.y-player.y)<player.r+14){shield=8;orb=null;beep(780,.2,'triangle',.05)}else if(orb.life<=0)orb=null}
+    shield=Math.max(0,shield-dt);
+    for(let i=enemies.length-1;i>=0;i--){const e=enemies[i];if(Math.hypot(e.x-player.x,e.y-player.y)<e.r+player.r){if(invuln<=0){if(shield>0){shield=0;invuln=1;burst(player.x,player.y,'#b9f6ff',24);beep(300,.2,'square',.04)}else{lives--;invuln=1.65;shake=13;burst(player.x,player.y,'#ff5a9e',24);beep(130,.24,'sawtooth',.06);if(lives<=0){endGame();return}}}}}
+    for(let i=gems.length-1;i>=0;i--){const g=gems[i];g.spin+=dt*3;if(Math.hypot(g.x-player.x,g.y-player.y)<g.r+player.r+3){score+=100;run.gems++;burst(g.x,g.y,'#ffd166',18);gems.splice(i,1);spawnGem();beep(920,.09,'sine',.04)}}
+    for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=Math.pow(.08,dt);p.vy*=Math.pow(.08,dt);p.life-=dt;if(p.life<=0)particles.splice(i,1)}
+    shake=Math.max(0,shake-dt*28);updateUI();
+  }
+  function glowCircle(x,y,r,color,blur=18){ctx.save();ctx.shadowColor=color;ctx.shadowBlur=blur;ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.restore()}
+  function drawGrid(){ctx.fillStyle='#080e20';ctx.fillRect(0,0,W,H);ctx.strokeStyle='#1a2948';ctx.lineWidth=1;for(let x=0;x<=W;x+=48){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=0;y<=H;y+=48){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}for(let i=0;i<45;i++){const x=(i*191+37)%W,y=(i*97+19)%H;ctx.fillStyle='#8ebcff33';ctx.fillRect(x,y,2,2)}}
+  function draw(){ctx.save();if(shake>0&&!matchMedia('(prefers-reduced-motion: reduce)').matches)ctx.translate(rand(-shake,shake),rand(-shake,shake));drawGrid();
+    // faint safe-zone rings
+    ctx.strokeStyle='#53e7ff12';ctx.lineWidth=2;ctx.beginPath();ctx.arc(W/2,H/2,110+Math.sin(elapsed)*5,0,Math.PI*2);ctx.stroke();
+    for(const g of gems){ctx.save();ctx.translate(g.x,g.y);ctx.rotate(g.spin);ctx.shadowColor='#ffd166';ctx.shadowBlur=24;ctx.fillStyle='#ffe08b';ctx.beginPath();ctx.moveTo(0,-g.r-3);ctx.lineTo(g.r,0);ctx.lineTo(0,g.r+3);ctx.lineTo(-g.r,0);ctx.closePath();ctx.fill();ctx.restore()}
+    for(const e of enemies){glowCircle(e.x,e.y,e.r,e.color,18);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(e.x-e.r*.28,e.y-e.r*.18,2.5,0,Math.PI*2);ctx.arc(e.x+e.r*.28,e.y-e.r*.18,2.5,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#4a102c';ctx.lineWidth=2;ctx.beginPath();ctx.arc(e.x,e.y+3,e.r*.35,.15,Math.PI-.15);ctx.stroke()}
+    for(const e of enemies)if(e.type==='charge'&&e.t>2.4&&e.t<3.1){ctx.strokeStyle='#ff3fdcaa';ctx.lineWidth=3;ctx.setLineDash([8,8]);ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.lineTo(e.x+(e.ax||0)*230,e.y+(e.ay||0)*230);ctx.stroke();ctx.setLineDash([])}
+    if(orb){glowCircle(orb.x,orb.y,9,'#b9f6ff',24);ctx.strokeStyle='#b9f6ff';ctx.beginPath();ctx.arc(orb.x,orb.y,15,0,7);ctx.stroke()}
+    if(shield>0){ctx.strokeStyle='#b9f6ff';ctx.lineWidth=shield<2?1:3;ctx.beginPath();ctx.arc(player.x,player.y,player.r+9,0,7);ctx.stroke()}
+    for(const p of particles){ctx.globalAlpha=clamp(p.life/p.max,0,1);glowCircle(p.x,p.y,p.r,p.color,8)}ctx.globalAlpha=1;
+    if(invuln<=0||Math.floor(elapsed*13)%2===0){glowCircle(player.x,player.y,player.r,'#53e7ff',dashTime>0?36:24);ctx.fillStyle='#eafcff';ctx.beginPath();ctx.arc(player.x-4,player.y-4,4,0,Math.PI*2);ctx.fill();ctx.fillStyle='#163c60';ctx.beginPath();ctx.arc(player.x+4,player.y+4,3,0,Math.PI*2);ctx.fill()}
+    ctx.restore();
+    // Dash cooldown meter
+    ctx.fillStyle='#182745';ctx.fillRect(18,H-18,120,5);ctx.fillStyle=dashCooldown<=0?'#53e7ff':'#a77dff';ctx.fillRect(18,H-18,120*(1-dashCooldown/2.1),5);ctx.fillStyle='#9db1d6';ctx.font='12px system-ui';ctx.textAlign='left';ctx.fillText(dashCooldown<=0?tr('dashReady'):tr('dashLabel'),18,H-29);
+  }
+  function loop(t){if(!running||paused)return;const dt=Math.max(0,Math.min((t-last)/1000||0,.033));last=t;update(dt);draw();if(running&&!paused)raf=requestAnimationFrame(loop)}
+  function start(){fit();reset();running=true;overlayKind='none';ui.overlay.classList.add('hidden');canvas.focus({preventScroll:true});last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);beep(520,.08)}
+  function endGame(){running=false;stats.runs++;stats.gems+=run.gems;stats.time=Math.max(stats.time,elapsed);safeStorage.set('neonEscapeStats',JSON.stringify(stats));if(Math.floor(score)>best){best=Math.floor(score);safeStorage.set('neonEscapeBest',best)}updateUI();draw();showOverlay('end')}
+  ui.start.addEventListener('click',()=>paused?pause(false):start());
+  $('pauseBtn').addEventListener('click',()=>pause(!paused));
+  $('musicBtn').style.opacity=musicOn?1:.4;
+  $('musicBtn').addEventListener('click',()=>{musicOn=!musicOn;if(musicOn&&!musicVol)musicVol=1;$('musicBtn').style.opacity=musicOn?1:.4;safeStorage.set('neonEscapeMusic',musicOn?'1':'0')});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause(true)});
+  // Touch joystick: drag anywhere on the arena
+  canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;stick={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)});
+  canvas.addEventListener('pointermove',e=>{if(!stick||e.pointerId!==stick.id)return;const dx=e.clientX-stick.x,dy=e.clientY-stick.y;touchDirs.clear();if(dx<-12)touchDirs.add('left');if(dx>12)touchDirs.add('right');if(dy<-12)touchDirs.add('up');if(dy>12)touchDirs.add('down')});
+  ['pointerup','pointercancel'].forEach(n=>canvas.addEventListener(n,e=>{if(stick&&e.pointerId===stick.id){stick=null;touchDirs.clear()}}));
+  ui.sound.addEventListener('click',()=>{soundOn=!soundOn;ui.sound.textContent=soundOn?tr('soundOn'):tr('soundOff');ui.sound.setAttribute('aria-label',soundOn?tr('soundAriaOn'):tr('soundAriaOff'));if(soundOn)beep(600,.06)});
+  ui.language.addEventListener('click',()=>{language=language==='ar'?'en':'ar';safeStorage.set('neonEscapeLanguage',language);applyLanguage();draw()});
+  const code=e=>e.code.startsWith('Key')?e.code[3].toLowerCase():e.code;
+  window.addEventListener('keydown',e=>{if(dlg.open)return;if(e.code==='Escape'||e.code==='KeyP'){pause(!paused);return}if(e.target.tagName==='BUTTON'&&(e.code==='Space'||e.code==='Enter'))return;if(e.code.startsWith('Arrow')||e.code==='Space')e.preventDefault();keys[code(e)]=true;if(e.code==='Space'&&!e.repeat)dash()});
+  window.addEventListener('keyup',e=>{keys[code(e)]=false});
+  document.querySelectorAll('[data-dir]').forEach(btn=>{const dir=btn.dataset.dir;const on=e=>{e.preventDefault();touchDirs.add(dir);btn.classList.add('on')};const off=e=>{e.preventDefault();touchDirs.delete(dir);btn.classList.remove('on')};btn.addEventListener('pointerdown',on);['pointerup','pointercancel','pointerleave'].forEach(ev=>btn.addEventListener(ev,off))});
+  $('dashBtn').addEventListener('pointerdown',e=>{e.preventDefault();dash()});
+  // Avoid stuck movement when the browser loses focus.
+  window.addEventListener('blur',()=>{keys={};touchDirs.clear();document.querySelectorAll('.ctl').forEach(b=>b.classList.remove('on'))});
+  window.addEventListener('resize',()=>{const ow=W,oh=H,tall=matchMedia('(max-width:650px) and (orientation:portrait)').matches;if((tall?640:960)===ow&&dpr===Math.min(2,window.devicePixelRatio||1))return;fit();const sx=W/ow,sy=H/oh;for(const o of [player,...enemies,...gems,...particles,...(orb?[orb]:[])]){o.x*=sx;o.y*=sy}if(running&&sx!==1){invuln=Math.max(invuln,1);pause(true)}draw()});fit();
+  applyLanguage();draw();showOverlay('start');
+})();
+</script>
+</body>
+</html>
